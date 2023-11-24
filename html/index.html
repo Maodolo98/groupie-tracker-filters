@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/static/imgs/icone.png" type="image/x-icon">
+    <title>GROUPIE TRACKER</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="nav">
+                <a href="/"><img src="/static/imgs/logo2.png" alt="logo"></a>
+            </div>
+            <div class="titre">
+                <h1>GROUPIE-TRACKER </h1>
+            </div>
+        </nav>
+    </header>
+
+    <div class="infos">
+        {{range .Artistes}}
+        <table>
+            <tr>
+                <th>
+                    <a href="{{.Name}}"><img src="{{.Image}}"></a>
+                    <h2>Name: {{.Name}}</h2>
+                    <h2>Creation Date: {{.CreationDate}}</h2>
+                    <h2>First Album: {{.FirstAlbum}}</h2>
+
+                    <br><br>
+
+                </th>
+
+            </tr>
+        </table>
+        {{end}}
+    </div>
+</body>
+
+</html>
