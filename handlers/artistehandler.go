@@ -68,7 +68,7 @@ func GetId(s string) int {
 	var id int
 	for _, x := range objetMap["Artistes"] {
 		if ("/" + x.Name) == s {
-			id = x.Id
+			id = x.ID
 		}
 	}
 	return id

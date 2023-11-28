@@ -1,9 +1,16 @@
 package handlers
 
 import (
+	"fmt"
 	"html/template"
+	"log"
 	"net/http"
 )
+
+type errorData struct {
+	Num  int
+	Text string
+}
 
 func RenderTemplate(w http.ResponseWriter, r *http.Request, page string, data interface{}) {
 	t, error := template.ParseFiles("html/" + page)
@@ -23,3 +30,4 @@ func RenderError(w http.ResponseWriter, r *http.Request, data interface{}) {
 
 	t.Execute(w, data)
 }
+

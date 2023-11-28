@@ -19,12 +19,14 @@ type API struct {
 }
 
 type Artists struct {
-	Id           int      `json:"id"`
-	Image        string   `json:"image"`
-	Name         string   `json:"name"`
-	CreationDate int      `json:"creationDate"`
-	FirstAlbum   string   `json:"firstAlbum"`
-	Members      []string `json:"members"`
+	ID           int                 `json:"id"`
+	Image        string              `json:"image"`
+	Name         string              `json:"name"`
+	Members      []string            `json:"members"`
+	CreationDate int                 `json:"creationDate"`
+	FirstAlbum   string              `json:"firstAlbum"`
+	Relation     string              `json:"relations"`
+	Concerts     map[string][]string `json:"datesLocations"`
 }
 type Locations struct {
 	Id        int      `json:"id"`
@@ -44,6 +46,7 @@ type Relations struct {
 var Champ API
 var objetMap map[string][]Artists
 var d Form
+var AllData []Artists
 
 func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
@@ -54,6 +57,8 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 		return
 
 	}
+	// Appel à la fonction Filter pour obtenir les données filtrées
+	filteredData := Filter(r)
 	Champ2, err := GetInApi(Champ)
 	if err != nil {
 		d.ErrorNum = 500
@@ -79,5 +84,6 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 		"Artistes": art,
 	}
 
-	RenderTemplate(w, r, "index.html", objetMap)
+	// Utilisez les données filtrées dans le modèle
+	RenderTemplate(w, r, "index.html", PageData{Artistes: filteredData})
 }
