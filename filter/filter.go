@@ -7,7 +7,6 @@ import (
 	"strings"
 )
 
-// ...
 
 // FilterByCreationDate filtre les artistes par date de création
 func FilterByCreationDate(artists []f.Artist, minDate, maxDate int) []f.Artist {
