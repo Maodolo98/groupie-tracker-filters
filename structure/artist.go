@@ -13,7 +13,7 @@ type Artist struct {
 	CreationDate int      `json:"creationDate"`
 	FirstAlbum   string   `json:"firstAlbum"`
 	Members      []string `json:"members"`
-	location     []string `json:"members"`
+	Loc          []string `json:"locations"` // Ajoutez le champ Loc ici
 }
 
 type Location struct {

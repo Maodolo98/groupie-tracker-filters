@@ -56,7 +56,7 @@ func FilterByLocation(artists []f.Artist, location string) []f.Artist {
 	var filteredArtists []f.Artist
 	for _, artist := range artists {
 		// Filtrez les artistes en fonction des lieux de concerts
-		if containsLocation(f.SearchResult.Loc, location) {
+		if containsLocation(artist.Loc, location) {
 			filteredArtists = append(filteredArtists, artist)
 		}
 	}
