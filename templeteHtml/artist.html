@@ -6,7 +6,7 @@
     <title>Infos Artiste</title>
     <meta charset="UTF-8">
     <link rel="icon" href="/static/imgs/icone.png" type="image/x-icon">
-    <link rel="stylesheet" href="/static/style2.css">
+    <link rel="stylesheet" href="/static/stylesheet.css">
 </head>
 
 <body>
@@ -44,7 +44,7 @@
         <div class="container-2">
             <h2>Concerts:</h2>
             <ul>
-                {{range $lieu, $dates := .Relation.DatesLocations}}
+                {{range $lieu, $dates := .Relations.DatesLocations}}
                 <li>
                     <h3>{{$lieu}}:</h3>
                     <ul>
@@ -71,17 +71,13 @@
         </div>
         <div class="resume-date">
             All Dates:<br>
-            {{range .Concert.Dates}}
+            {{range .Concerts.Dates}}
             {{.}}<br>
             {{end}}
             <br>
         </div>
     </div>
-    <div id="notfound">
-        <div class="notfound">
-            <div class="notfound-404">
-                <a href="/">Go To Homepage</a>
-               <br><br>
+
 </body>
 
 </html>

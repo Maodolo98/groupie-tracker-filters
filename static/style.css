@@ -1,16 +1,10 @@
-/* * {
+* {
     margin: 0;
     padding: 0;
 }
- */
+
 :root {
     --nav-color: blue;
-}
-
-body {
-    font-family: 'Arial', sans-serif;
-    background-color: #032030;
-    color: #F0F3FA;
 }
 
 header {
@@ -20,27 +14,93 @@ header {
     background-color: #022B42;
     justify-content: center;
     text-align: center;
-    z-index: 2; /* Ensure the header is above other elements */
-}
-.titre {
-    background-color: #022B42;
-    color: #F0F3FA;
-    text-align: center;
-    margin-left: auto;
-    margin-right: 20px;
+    z-index: 1;
 }
 
 nav {
     display: grid;
-    grid-template-columns: 50% 50%;
+    grid-template-columns: 10% 50% 20%;
     justify-content: center;
     align-items: center;
-    position: relative; /* Make the nav a stacking context */
-    z-index: 1; /* Ensure the nav is above the content */
 }
 
-.nav a > img {
+body {
+
+    font-family: 'Arial', sans-serif;
+    background-color: #032030;
+    color: #F0F3FA;
+}
+
+.titre {
+    margin-top: 4%;
+}
+
+.search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-image: #c22957;
+    color: #fff;
+}
+
+
+h2 {
+    font-size: 20px;
+}
+
+table a>img {
+    border-radius: 5px 5px 0 0;
+}
+
+input[list="t"] {
+    width: 90%;
+
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+
+
+table {
+    width: 300px;
+    margin: 10px;
+    background-color: #032030;
+    padding: 15px;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 0 10px #006DA4;
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+table:hover {
+    transform: scale(1.10);
+}
+
+.infos {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 120px;
+    justify-content: space-around;
+    align-items: center;
+
+}
+
+h2,
+h1 {
+    pointer-events: none;
+    color: aliceblue;
+}
+
+.details {
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.nav a>img {
     width: 90px;
+
     height: 90px;
     animation: rotate 5s linear infinite;
 }
@@ -55,135 +115,6 @@ nav {
     }
 }
 
-body {
-    margin-top: 100px; /* Adjust to accommodate the fixed header */
-}
-
-.infos {
-    display: flex;
-    margin-top: 20px; /* Adjust as needed */
-    flex-wrap: wrap;
-    justify-content: space-around;
-    align-items: center;
-    float: right;
-    width: 75%;
-    margin: 0;
-    padding: 0;
-}
-
-table a > img {
-    border-radius: 5px 5px 0 0;
-}
-
-table {
-    width: 300px;
-    margin: 10px;
-    background-color: #032030;
-    padding: 15px;
-    justify-content: center;
-    text-align: center;
-    box-shadow: 0 0 10px #006DA4;
-    transition: box-shadow 0.3s ease-in-out;
-}
-
-table:hover {
-    transform: scale(1.19);
-}
-
-.details {
-    align-items: center;
-    text-align: center;
-    color: white;
-}
-
-.filterSection {
-    position: fixed;
-	font-size: 18px;
-	float: left;
-	width: 25%;
-	line-height: 50%;
-}
-
-.filterSection p {
-    text-align: center;
-  }
-  
-  .slideContainer {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-around;
-  }
-  .slideContainer input[type=text] {
-    flex-grow: 1;
-  }
-  .slideItem {
-    display: inline;
-    width: 50%;
-  }
-  .slideItem input {
-    width: 95%;
-    border:.15rem solid #FABBAA;
-    border-radius: 2rem;
-  }
-  
-  input[type=checkbox] {
-    display: inline;
-    cursor: pointer;
-    width:30px;
-    height:30px;
-    -webkit-appearance: none;
-    background:white;
-    border-radius:5px;
-    border:2px solid #555;
-  }
-  
-  input[type='checkbox']:checked {
-    background: #ff0202;
-  }
-  
-  input[type=text] {
-    text-align: center;
-  }
-  input[type=submit] {
-  }
-  
-  /* SLIDER STYLE BELOW */
-  .slider {
-    -webkit-appearance: none;
-    width: 100%;
-    height: 15px;
-    background: #fabbaa;
-    outline: none;
-    opacity: 0.7;
-    -webkit-transition: .2s;
-    transition: opacity .2s;
-  }
-  .slider:hover {
-    opacity: 1;
-  }
-  .slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 25px;
-    height: 25px;
-    background: #4CAF50;
-    cursor: pointer;
-  }
-  .slider::-moz-range-thumb {
-    width: 25px;
-    height: 25px;
-    background: white;
-    cursor: pointer;
-  }
-  
-  
-
-h1,
-h2 {
-    pointer-events: none;
-    color: aliceblue;
-}
-
 .nav {
     display: grid;
     font-family: fantasy;
@@ -193,10 +124,15 @@ h2 {
     justify-content: center;
 }
 
-@media screen and (max-width: 640px) {
+@media screen and (max-width:640px) {
     .infos {
+        margin-top: 60px;
         width: 100%;
         justify-content: center;
+    }
+
+    h1 {
+        font-size: 20%;
     }
 
     table {
@@ -207,4 +143,49 @@ h2 {
     td {
         width: 25%;
     }
+
+    input[type="submit"] {
+        margin-top: 2%;
+    }
+
+    header {
+        height: 50px;
+    }
+
+    input[list="t"] {
+        height: 10px;
+        padding: 3px;
+
+    }
+
+    .titre {
+        font-size: 10px;
+    }
+
+    .nav a>img {
+        width: 45px;
+        height: 45px;
+    }
+
+
+}
+
+@media screen and (max-width:340px) {
+    table a>img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .infos {
+        margin-top: 60px;
+    }
+
+    h2 {
+        font-size: small;
+    }
+
+    nav {
+        grid-template-columns: 20% 45% 35%;
+    }
+
 }
