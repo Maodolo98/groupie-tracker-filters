@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	f "gp/filter"
 	g "gp/getters"
 	h "gp/handler"
 	"net/http"
@@ -18,6 +19,32 @@ func main() {
 	if err != nil {
 		return
 	}
+	minCreationDate := 1957
+	maxCreationDate := 2022
+	artists = f.FilterByCreationDate(artists, minCreationDate, maxCreationDate)
+	if err != nil {
+		fmt.Println("Erreur lors de l'application du filtre par date de création:", err)
+		return
+	}
+
+	minFirstAlbumDate := 1957
+	maxFirstAlbumDate := 2020
+	artists = f.FilterByFirstAlbumDate(artists, minFirstAlbumDate, maxFirstAlbumDate)
+	if err != nil {
+		fmt.Println("Erreur lors de l'application du filtre par date du premier album:", err)
+		return
+	}
+
+	minMembers := 1
+	maxMembers := 7
+	artists = f.FilterByMemberCount(artists, minMembers, maxMembers)
+	if err != nil {
+		fmt.Println("Erreur lors de l'application du filtre par nombre de membres:", err)
+		return
+	}
+
+	locationFilter := "Seattle" // Remplacez par le lieu de concert spécifié par l'utilisateur
+	artists = f.FilterByLocation(artists, locationFilter)
 	for _, artiste := range artists {
 		http.HandleFunc("/"+artiste.Name, h.ArtisteHandler)
 	}

@@ -6,6 +6,16 @@
     <link rel="icon" href="/static/imgs/icone.png" type="image/x-icon">
     <title>GROUPIE TRACKER</title>
     <link rel="stylesheet" href="/static/style.css">
+    <script>
+        function toggleFilters() {
+            var filtersDiv = document.getElementById("filters");
+            if (filtersDiv.style.display === "none") {
+                filtersDiv.style.display = "block";
+            } else {
+                filtersDiv.style.display = "none";
+            }
+        }
+    </script>
 </head>
 
 <body>
@@ -25,7 +35,7 @@
                     <datalist id="t">
                         {{range .Artiste}}
                         <a href="/{{.Name}}">
-                            <option value="{{.Name}}">artitse</option>
+                            <option value="{{.Name}}">artiste</option>
                         </a>
                         {{range .Members}}
                         <option value="{{.}}">member</option>
@@ -41,7 +51,14 @@
                     </datalist>
                 </form>
             </div>
-
+            <div class="filters-btn" onclick="toggleFilters()">Filtres</div>
+            <div class="filters" id="filters" style="display: none;">
+                <button onclick="applyFilterByCreationDate()">Filtrer par Date de Création</button>
+                <button onclick="applyFilterByFirstAlbumDate()">Filtrer par Date du Premier Album</button>
+                <button onclick="applyFilterByMemberCount()">Filtrer par Nombre de Membres</button>
+                <button onclick="applyFilterByLocation()">Filtrer par Lieux de Concerts</button>
+                <!-- Ajoutez d'autres filtres au besoin -->
+            </div>
         </nav>
     </header>
 
