@@ -7,13 +7,14 @@ type Data struct {
 }
 
 type Artist struct {
-	Id           int      `json:"id"`
-	Name         string   `json:"name"`
-	Image        string   `json:"image"`
-	CreationDate int      `json:"creationDate"`
-	FirstAlbum   string   `json:"firstAlbum"`
-	Members      []string `json:"members"`
-	Loc          []string `json:"locations"` // Ajoutez le champ Loc ici
+	Id           int                 `json:"id"`
+	Name         string              `json:"name"`
+	Image        string              `json:"image"`
+	CreationDate int                 `json:"creationDate"`
+	FirstAlbum   string              `json:"firstAlbum"`
+	Members      []string            `json:"members"`
+	Relation     string              `json:"relations"`
+	Concerts     map[string][]string `json:"datesLocations"`
 }
 
 type Location struct {
@@ -26,6 +27,10 @@ type Date struct {
 	// Définissez les champs de la structure Date
 	Id    int      `json:"id"`
 	Dates []string `json:"dates"`
+}
+type relation struct {
+	ID       int                 `json:"id"`
+	Concerts map[string][]string `json:"datesLocations"`
 }
 
 type Relation struct {

@@ -30,6 +30,14 @@ body {
     background-color: #032030;
     color: #F0F3FA;
 }
+.filterSection {
+    margin-top: 7%;
+    font-size: 18px;
+    float: left;
+    width: 25%;
+    position: fixed;
+    line-height: 50%;
+  }
 
 .titre {
     margin-top: 4%;

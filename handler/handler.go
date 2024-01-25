@@ -1,6 +1,7 @@
 package handler
 
 import (
+	p "gp/filtre"
 	t "gp/getters"
 	m "gp/structure"
 	"html/template"
@@ -36,6 +37,14 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 		ErrorHandler(w, r, d)
 		return
 	}
+	f := p.Filter(r)
+	result := []m.Artist{}
+	for _, v := range artists {
+		if p.HasString(f, v.Name) {
+			result = append(result, v)
+		}
+	}
+
 	var tab []m.Location
 	for i := 1; i <= 52; i++ {
 		location, err1 := t.GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + strconv.Itoa(i))
@@ -59,10 +68,10 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	objetMap = map[string][]m.Artist{
-		"Artistes": artists,
+		"Artistes": result,
 	}
 	detaill := map[string]interface{}{
-		"Artiste":   objetMap["Artistes"],
+		"Artiste": result,
 		"Locations": tab,
 	}
 	// Affichez les données des artistes dans la réponse HTML

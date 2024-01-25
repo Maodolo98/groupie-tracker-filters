@@ -1,10 +1,14 @@
+// handlers.go
 package handler
 
 import (
+	"gp/getters"
 	s "gp/structure"
 	"html/template"
 	"net/http"
 )
+
+// Importez les packages nécessaires
 
 func SearchHandler(w http.ResponseWriter, r *http.Request) {
 	d := s.Data{}
@@ -15,8 +19,27 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 		ErrorHandler(w, r, d)
 		return
 	}
-	// Compiler le modèle HTML
-	t, err := template.ParseFiles("templeteHtml/searchvide.html")
+	searchTerm := r.URL.Query().Get("q")
+	if searchTerm == "" {
+		seachvHandler(w, r)
+		return
+	}
+	searchResults, err := getters.PerformSearch(searchTerm)
+	if err != nil {
+		d.ErrorNum = 500
+		d.ErrorText = "internal server error"
+		w.WriteHeader(500)
+		ErrorHandler(w, r, d)
+		return
+
+	}
+	if len(searchResults) == 0 {
+		seachvHandler(w, r)
+		return
+	}
+
+	// Utilisez un modèle HTML pour afficher les résultats de la recherche
+	tmpl, err := template.ParseFiles("./templeteHtml/search_results.html")
 	if err != nil {
 		d.ErrorNum = 500
 		d.ErrorText = "internal server error"
@@ -25,15 +48,8 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Données à envoyer au modèle (peut être un objet structuré en fonction des besoins)
-	data := map[string]interface{}{
-		"Key1": "Value1",
-		"Key2": "Value2",
-		// Ajoutez d'autres données nécessaires au modèle
-	}
-
-	// Exécuter le modèle HTML en utilisant les données et écrire la réponse HTTP
-	if err := t.Execute(w, data); err != nil {
+	// Affichez les résultats dans la réponse HTML
+	if err := tmpl.Execute(w, searchResults); err != nil {
 		d.ErrorNum = 500
 		d.ErrorText = "internal server error"
 		w.WriteHeader(500)

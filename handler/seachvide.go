@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-func SeachvHandler(w http.ResponseWriter, r *http.Request) {
+func seachvHandler(w http.ResponseWriter, r *http.Request) {
 	d := s.Data{}
 	if r.Method!=http.MethodGet{
 		d.ErrorNum = 405
