@@ -71,7 +71,7 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 		"Artistes": result,
 	}
 	detaill := map[string]interface{}{
-		"Artiste": result,
+		"Artiste":   result,
 		"Locations": tab,
 	}
 	// Affichez les données des artistes dans la réponse HTML
