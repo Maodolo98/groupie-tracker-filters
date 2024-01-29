@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <link rel="icon" href="/static/imgs/icone.png" type="image/x-icon">
     <title>GROUPIE TRACKER</title>
-    <!-- <link rel="stylesheet" href="/static/style.css"> -->
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 
 <body>
@@ -41,55 +41,63 @@
                     </datalist>
                 </form>
             </div>
+            <button onclick="toggleFilters()">Filtres</button>
+            <section class="filterSection">
+                <h3>Filters:</h3>
+                <form action="/">
+                    <p>Select a creation date</p>
+                    <p>~~~~[<span id="fromCDshow"></span>]~~~~~~~~~~~[<span id="toCDshow"></span>]~~~~</p>
+                    <div class="slideContainer">
+                        <div class="slideItem">
+                            <input type="range" min="1957" max="2020" value="1957" class="slider" name="fromCD"
+                                id="fromCD">
+                        </div>
+                        <div class="slideItem">
+                            <input type="range" min="1957" max="2020" value="2020" class="slider" name="toCD" id="toCD">
+                        </div>
+                    </div>
+
+                    <p>Choose a number of members</p>
+                    <p>[1]~~[2]~~ [3]~~ [4]~~ [5]~~ [6]~~ [7]~~ [8]</p>
+                    <div class="slideContainer">
+                        <input type="checkbox" name="member" value="1">
+                        <input type="checkbox" name="member" value="2">
+                        <input type="checkbox" name="member" value="3">
+                        <input type="checkbox" name="member" value="4">
+                        <input type="checkbox" name="member" value="5">
+                        <input type="checkbox" name="member" value="6">
+                        <input type="checkbox" name="member" value="7">
+                        <input type="checkbox" name="member" value="8">
+                    </div>
+                    <br>
+                    <p>Period of Debut Album</p>
+                    <p>~~~~~~[ from ]~~~~~~~~~~[ to ]~~~~~~</p>
+                    <div class="slideContainer">
+                        <input type="date" name="fromFA" value="1957-01-01">
+                        <input type="date" name="toFA" value="2021-01-01">
+                    </div>
+                    <p>City/country of concerts:</p>
+                    <div class="slideContainer">
+                        <input type="text" name="location" placeholder="SENEGAL...">
+                    </div>
+                    <br>
+                    <br>
+                    <div class="slideContainer">
+                        <input type="submit" value="Apply Filters">
+                    </div>
+
+                </form>
+            </section>
 
         </nav>
     </header>
-    <section class="filterSection">
-        <h3>Filters:</h3>
-        <form action="/">
-            <p>Select a creation date</p>
-            <p>~~~~[<span id="fromCDshow"></span>]~~~~~~~~~~~[<span id="toCDshow"></span>]~~~~</p>
-            <div class="slideContainer">
-                <div class="slideItem">
-                    <input type="range" min="1957" max="2020" value="1957" class="slider" name="fromCD" id="fromCD">
-                </div>
-                <div class="slideItem">
-                    <input type="range" min="1957" max="2020" value="2020" class="slider" name="toCD" id="toCD">
-                </div>
-            </div>
 
-            <p>Choose a number of members</p>
-            <p>[1]~~~[2]~~~[3]~~~[4]~~~[5]~~~[6]~~~[7]~~~[8]</p>
-            <div class="slideContainer">
-                <input type="checkbox" name="member" value="1">
-                <input type="checkbox" name="member" value="2">
-                <input type="checkbox" name="member" value="3">
-                <input type="checkbox" name="member" value="4">
-                <input type="checkbox" name="member" value="5">
-                <input type="checkbox" name="member" value="6">
-                <input type="checkbox" name="member" value="7">
-                <input type="checkbox" name="member" value="8">
-            </div>
-            <br>
-            <p>Period of Debut Album</p>
-            <p>~~~~~~[ from ]~~~~~~~~~~[ to ]~~~~~~</p>
-            <div class="slideContainer">
-                <input type="date" name="fromFA" value="1957-01-01">
-                <input type="date" name="toFA" value="2021-01-01">
-            </div>
-            <p>City/country of concerts:</p>
-            <div class="slideContainer">
-                <input type="text" name="location" placeholder="SENEGAL...">
-            </div>
-            <br>
-            <br>
-            <div class="slideContainer">
-                <input type="submit" value="Apply Filters">
-            </div>
-
-        </form>
-    </section>
     <script>
+        function toggleFilters() {
+            var filterSection = document.querySelector(".filterSection");
+            filterSection.style.display = (filterSection.style.display === 'none') ? 'block' : 'none';
+        }
+        
         var fromCD = document.getElementById("fromCD");
         var toCD = document.getElementById("toCD");
         var fromCDshow = document.getElementById("fromCDshow");
