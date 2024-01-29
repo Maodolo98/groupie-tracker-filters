@@ -29,7 +29,7 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// Endpoint pour obtenir les artistes depuis l'API
-	artists, err := t.GetArtiste("https://groupietrackers.herokuapp.com/api/artists")
+	artists, err :=  Fetch2()
 	if err != nil {
 		d.ErrorNum = 500
 		d.ErrorText = "internal server error"
@@ -47,13 +47,12 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 
 	var tab []m.Location
 	for i := 1; i <= 52; i++ {
-		location, err1 := t.GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + strconv.Itoa(i))
+		location,err1:=Fetch1(i)
 		if err1 != nil {
 			d.ErrorNum = 500
 			d.ErrorText = "internal server error   location"
 			w.WriteHeader(500)
 			ErrorHandler(w, r, d)
-			return
 		}
 		tab = append(tab, location)
 	}
@@ -79,4 +78,16 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
+}
+
+
+func Fetch1 (i int ) (m.Location, error){
+	location, err1 := t.GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + strconv.Itoa(i))
+
+		return location, err1
+}
+func Fetch2 () ([]m.Artist, error){
+	artists, err := t.GetArtiste("https://groupietrackers.herokuapp.com/api/artists")
+	return artists , err
+
 }
