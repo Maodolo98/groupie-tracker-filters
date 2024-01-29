@@ -62,6 +62,8 @@ body {
 
 .filterSection {
     margin-top: 10%;
+    margin-left: 150%;
+    width: 100%;
 }
 
 .filterSection p {
@@ -192,6 +194,7 @@ h1 {
     font-size: larger;
     margin-right: auto;
     justify-content: center;
+    justify-items: center;
 }
 
 @media screen and (max-width:640px) {
