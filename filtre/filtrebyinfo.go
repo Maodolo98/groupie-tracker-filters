@@ -3,6 +3,7 @@ package filter
 import (
 	"fmt"
 	t "gp/getters"
+	m "gp/structure"
 	"os"
 	"strconv"
 	"strings"
@@ -83,16 +84,25 @@ func FilterFA(from, to string) []string {
 }
 
 func FilterLoc(a string) []string {
-	// Endpoint pour obtenir les artistes depuis l'API
-	artists, err := t.GetArtiste("https://groupietrackers.herokuapp.com/api/artists")
-	if err != nil {
-		os.Exit(0)
+
+	var tab []m.Location
+	for i := 1; i <= 52; i++ {
+		location, err1 := t.GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + strconv.Itoa(i))
+		if err1 != nil {
+			fmt.Println(err1)
+			os.Exit(0)
+		}
+
+		tab = append(tab, location)
 	}
+
 	b := []string{}
-	for _, artist := range artists {
-		for key := range artist.Concerts {
-			if SearchWord(strings.ToLower(key), strings.ToLower(a)) {
-				b = append(b, artist.Name)
+	for _, artist := range tab {
+		for key := range artist.Locations {
+			fmt.Println("------------------6",key)
+			if SearchWord(strings.ToLower(string(key)), strings.ToLower(a)) {
+				
+				b = append(b, artist.Locations...)
 			}
 		}
 	}
