@@ -21,7 +21,7 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	searchTerm := r.URL.Query().Get("q")
 	if searchTerm == "" {
-		seachvHandler(w, r)
+		http.Redirect(w,r,"/",302)
 		return
 	}
 	searchResults, err := getters.PerformSearch(searchTerm)

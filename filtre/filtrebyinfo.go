@@ -98,9 +98,9 @@ func FilterLoc(a string) []string {
 
 	b := []string{}
 	for _, artist := range tab {
-		for key := range artist.Locations {
-			fmt.Println("------------------6",key)
-			if SearchWord(strings.ToLower(string(key)), strings.ToLower(a)) {
+		for _, key := range artist.Locations {
+			fmt.Println("--------------6",key)
+			if SearchWord(strings.ToLower(key), strings.ToLower(a)) {
 				
 				b = append(b, artist.Locations...)
 			}

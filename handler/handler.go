@@ -91,7 +91,10 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	// Affichez les données des artistes dans la réponse HTML
 	if err := tmpl.Execute(w, detaill); err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		d.ErrorNum = 500
+		d.ErrorText = "internal server error"
+		w.WriteHeader(500)
+		ErrorHandler(w, r, d)
 		return
 	}
 }
