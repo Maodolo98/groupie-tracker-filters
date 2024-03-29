@@ -2,26 +2,25 @@ package main
 
 import (
 	"fmt"
-	g "gp/getters"
-	ff "gp/handler"
+	p "gpt/handlers"
+	r "gpt/structure"
 	"net/http"
+	"os"
 )
 
 func main() {
-	// Créez un gestionnaire de fichiers statiques pour le répertoire "static".
-	staticHandler := http.FileServer(http.Dir("static"))
-	http.Handle("/static/", http.StripPrefix("/static/", staticHandler))
-	// Configuration du serveur HTTP
-	http.HandleFunc("/", ff.HomePageHandler)
-	http.HandleFunc("/search", ff.SearchHandler)
-	artists, err := g.GetArtiste("https://groupietrackers.herokuapp.com/api/artists")
-	if err != nil {
-		return
+	FileServer := http.FileServer(http.Dir("docs"))
+	http.Handle("/docs/", http.StripPrefix("/docs/", FileServer))
+	r.AllData = p.GatherDataUp("https://groupietrackers.herokuapp.com/api/artists")
+	if r.AllData == nil {
+		fmt.Println("Failed to gather Data from API")
+		os.Exit(1)
 	}
-	for _, artiste := range artists {
-		http.HandleFunc("/"+artiste.Name, ff.ArtisteHandler)
-	}
-	// Démarrer le serveur sur le port 8080
-	fmt.Println("Serveur en cours d'exécution sur le port 8080...")
+	http.HandleFunc("/", p.MainPage)
+	http.HandleFunc("/artiste", p.Artistes)
+	http.HandleFunc("/search", p.Search)
+
+	fmt.Print("Server running on ")
+	println("http://localhost:8080")
 	http.ListenAndServe(":8080", nil)
 }

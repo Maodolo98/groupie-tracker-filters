@@ -1,20 +1,14 @@
-package filter
+package utils
 
 import (
 	"fmt"
-	t "gp/getters"
+	m "gpt/structure"
 	"net/http"
-	"os"
 	"strconv"
 )
 
 func Filter(req *http.Request) []string {
 	req.ParseForm()
-	// Endpoint pour obtenir les artistes depuis l'API
-	artists, err := t.GetArtiste("https://groupietrackers.herokuapp.com/api/artists")
-	if err != nil {
-		os.Exit(0)
-	}
 
 	fromCD, e1 := strconv.Atoi(req.FormValue("fromCD"))
 	toCD, e2 := strconv.Atoi(req.FormValue("toCD"))
@@ -58,10 +52,27 @@ func Filter(req *http.Request) []string {
 	fmt.Println("f4:", f4)
 
 	result := []string{}
-	for _, v := range artists {
+	for _, v := range m.AllData {
 		if HasString(f1, v.Name) && HasString(f2, v.Name) && HasString(f3, v.Name) && HasString(f4, v.Name) {
 			result = append(result, v.Name)
 		}
 	}
 	return result
+}
+func SearchWord(s string, toFind string) bool {
+	for i := 0; i <= len(s)-len(toFind); i++ {
+		if toFind == s[i:i+len(toFind)] {
+			return true
+		}
+	}
+	return false
+}
+
+func HasString(ar []string, a string) bool {
+	for _, v := range ar {
+		if v == a {
+			return true
+		}
+	}
+	return false
 }

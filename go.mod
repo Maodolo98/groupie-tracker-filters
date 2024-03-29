@@ -1,3 +1,3 @@
-module gp
+module gpt
 
 go 1.19
