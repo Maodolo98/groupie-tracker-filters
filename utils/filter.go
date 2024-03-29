@@ -5,6 +5,7 @@ import (
 	m "gpt/structure"
 	"net/http"
 	"strconv"
+	"strings"
 )
 
 func Filter(req *http.Request) []string {
@@ -46,6 +47,7 @@ func Filter(req *http.Request) []string {
 	loc := req.FormValue("location")
 	fmt.Println("loc:", loc)
 	f4 := FilterLoc(loc)
+	loc = strings.TrimSpace(loc)
 	if loc == "" {
 		f4 = f1
 	}

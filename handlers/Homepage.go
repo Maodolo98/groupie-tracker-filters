@@ -18,6 +18,10 @@ func MainPage(res http.ResponseWriter, req *http.Request) {
 		return
 	}
 	f := u.Filter(req)
+	if len(f) == 0{
+		Err(res,req,400)
+		return
+	}
 	result := []s.ArtistData{}
 	for _, v := range s.AllData {
 		if u.HasString(f, v.Name) {
