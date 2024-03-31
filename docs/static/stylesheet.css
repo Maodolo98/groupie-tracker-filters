@@ -217,22 +217,19 @@ input[type="hidden"] {
 }
 
 @media screen and (max-width: 768px) {
-  header {
-    /* Adjust styles for smaller screens */
-  }
+
 
   .filterSection {
-    /* Adjust styles for smaller screens */
-  }
+    width: 50%;
+   }
 
   .mainSection {
     /* Adjust styles for smaller screens */
-    width: 100%; /* Make it full-width on smaller screens */
+    width: 50%; /* Make it full-width on smaller screens */
   }
 
   .flexItem {
-    /* Adjust styles for smaller screens */
-    width: 100%; /* Make each item full-width on smaller screens */
+  
   }
 
   /* Add other styles for smaller screens here */
@@ -241,9 +238,16 @@ input[type="hidden"] {
 /* Media query for even smaller screens */
 @media screen and (max-width: 480px) {
   .infos {
-    width: 100%;
+    width: 25%;
     justify-content: center;
 }
+.mainSection {
+  /* Adjust styles for smaller screens */
+  width: 25%; /* Make it full-width on smaller screens */
+}
+.filterSection {
+  width: 25%;
+ }
 table {
     width: 50%;
 }
